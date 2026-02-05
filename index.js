@@ -7,7 +7,7 @@ function getComputerChoice(){
 }
 
 function getHumanChoice(){
-    const input = prompt().trim().toLowerCase();
+    const input = prompt("Enter rock, paper or scissors:").trim().toLowerCase();
     return input;
 }
 
@@ -56,4 +56,14 @@ function playRound(humanChoice, computerChoice){
     console.log("----------------------------------");
 }
 
-playRound(getHumanChoice(), getComputerChoice());
+function playGame(){
+    let winner;
+    const rounds = parseInt(prompt("How many rounds do you want to play?"));
+    for (let i = 0; i < rounds; i++) {
+        playRound(getHumanChoice(), getComputerChoice());        
+    }
+    winner = computerScore > humanScore ? "Computer" : computerScore < humanScore ? "Human" : "Tie"
+    console.log(`Winner: ${winner}`);
+}
+
+playGame();
