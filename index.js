@@ -3,6 +3,7 @@ function getComputerChoice(){
     return choice === 1 ? "rock" : choice === 2 ? "paper" : "scissors";
 }
 
-for (let i = 0; i < 20; i++) {
-    console.log(getComputerChoice());
+function getHumanChoice(){
+    const input = prompt().trim().toLowerCase();
+    return input;
 }
