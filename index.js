@@ -65,5 +65,3 @@ function playGame(){
     winner = computerScore > humanScore ? "Computer" : computerScore < humanScore ? "Human" : "Tie"
     console.log(`Winner: ${winner}`);
 }
-
-playGame();

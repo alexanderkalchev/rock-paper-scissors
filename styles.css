@@ -1,0 +1,32 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family:'Courier New', Courier, monospace;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.buttons{
+    display: flex;
+    gap: 24px;
+    margin: 24px 0;
+}
+
+button{
+    border: none;
+    background-color: rgb(0, 106, 205);
+    color: white;
+    padding: 10px 24px;
+    border-radius: 5px;
+}
+
+.score {
+    font-size: 24px;
+    font-weight: 700;
+}
