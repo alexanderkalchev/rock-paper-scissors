@@ -1,67 +1,67 @@
 let humanScore = 0;
 let computerScore = 0;
 
+const score = document.querySelector(".score");
+const buttons = document.querySelector(".buttons");
+const compChoice = document.querySelector(".computer-choice");
+
 function getComputerChoice(){
     const choice = (Math.floor((Math.random()) * 10) % 3) + 1;
-    return choice === 1 ? "rock" : choice === 2 ? "paper" : "scissors";
+    return choice === 1 ? "r" : choice === 2 ? "p" : "s";
 }
 
-function getHumanChoice(){
-    const input = prompt("Enter rock, paper or scissors:").trim().toLowerCase();
-    return input;
-}
 
 function playRound(humanChoice, computerChoice){
-    console.log("----------------------------------");
-    console.log(`Human choice: ${humanChoice}`);
-    console.log(`Computer choice: ${computerChoice}`)
+    compChoice.innerText = `Computer choice: ${computerChoice}`;
     switch (humanChoice) {
-        case "rock":
-            if(computerChoice === "rock") console.log("It's a tie!");
-            if(computerChoice === "paper"){
-                console.log("Computer wins!");
+        case "r":
+            if(computerChoice === "r") console.log("It's a tie!");
+            if(computerChoice === "p"){
                 computerScore++;
             }
-            if (computerChoice  === "scissors") {
-                console.log("Human wins!")
+            if (computerChoice  === "s") {
                 humanScore++;
             }
             break;
-        case "paper":
-            if(computerChoice === "paper") console.log("It's a tie!");
-            if(computerChoice === "scissors"){
-                console.log("Computer wins!");
+        case "p":
+            if(computerChoice === "p") console.log("It's a tie!");
+            if(computerChoice === "s"){
                 computerScore++;
             }
-            if (computerChoice  === "rock") {
-                console.log("Human wins!")
+            if (computerChoice  === "r") {
                 humanScore++;
             }
             break;
-        case "scissors":
-            if(computerChoice === "scissors") console.log("It's a tie!");
-            if(computerChoice === "rock"){
-                console.log("Computer wins!");
+        case "s":
+            if(computerChoice === "s") console.log("It's a tie!");
+            if(computerChoice === "r"){
                 computerScore++;
             }
-            if (computerChoice  === "paper") {
-                console.log("Human wins!")
+            if (computerChoice  === "p") {
                 humanScore++;
             }
             break;
         default:
             break;
     }
-    console.log(`Score: ${humanScore} - ${computerScore}`);
-    console.log("----------------------------------");
+    updateScore(score);
 }
 
-function playGame(){
-    let winner;
-    const rounds = parseInt(prompt("How many rounds do you want to play?"));
-    for (let i = 0; i < rounds; i++) {
-        playRound(getHumanChoice(), getComputerChoice());        
-    }
-    winner = computerScore > humanScore ? "Computer" : computerScore < humanScore ? "Human" : "Tie"
-    console.log(`Winner: ${winner}`);
+function updateScore(score){
+    score.innerText = `Human ${humanScore} - ${computerScore} Computer`
 }
+
+
+buttons.addEventListener("click", e =>{
+    switch(e.target.getAttribute("id")){
+        case "r":
+            playRound("r", getComputerChoice());
+            break;
+        case "p":
+            playRound("p", getComputerChoice());
+            break;
+        case "s":
+            playRound("s", getComputerChoice());
+            break;
+    }
+})
